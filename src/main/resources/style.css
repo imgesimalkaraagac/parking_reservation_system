@@ -1,0 +1,63 @@
+/* Colours: asphalt grey for the map and menu, one blue for actions, state colours for the bays. */
+.root {
+    -asphalt: #33383d;
+    -asphalt-dark: #262a2e;
+    -line: #e8e6df;
+    -page: #f3f4f2;
+    -action: #1f5fa8;
+    -free: #2f8a57;
+    -own: #1f5fa8;
+    -taken: #a63d40;
+    -closed: #7b8187;
+    -fx-font-family: "Helvetica Neue", "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 14px;
+    -fx-background-color: -page;
+    -fx-accent: -action;
+    -fx-focus-color: -action;
+}
+
+.page { -fx-padding: 24; }
+.page-title { -fx-font-size: 24px; -fx-font-weight: bold; }
+.section-title { -fx-font-size: 17px; -fx-font-weight: bold; }
+.muted { -fx-text-fill: #5c6369; }
+.error-text { -fx-text-fill: -taken; }
+.big-number { -fx-font-size: 32px; -fx-font-weight: bold; }
+.card { -fx-background-color: white; -fx-padding: 18; -fx-background-radius: 6;
+        -fx-border-color: #d9dbd8; -fx-border-radius: 6; }
+.login-background { -fx-background-color: -asphalt; }
+
+.primary { -fx-base: -action; -fx-text-fill: white; -fx-font-weight: bold; }
+.danger { -fx-base: -taken; -fx-text-fill: white; }
+
+/* Menu */
+.menu { -fx-background-color: -asphalt-dark; -fx-padding: 24 12 16 12; -fx-pref-width: 200; }
+.menu-name { -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 0 12 0 12; }
+.menu-role { -fx-text-fill: #b4bac0; -fx-padding: 0 12 18 12; }
+.menu-item { -fx-background-color: transparent; -fx-text-fill: #dfe2e4; -fx-alignment: center-left;
+             -fx-padding: 9 12 9 12; -fx-background-radius: 4; }
+.menu-item:hover { -fx-background-color: -asphalt; }
+.menu-item:selected { -fx-background-color: -action; -fx-text-fill: white; }
+.menu-item:focused { -fx-border-color: #b4bac0; -fx-border-radius: 4; -fx-border-width: 1; }
+
+/* Parking map: bays separated by painted lines */
+.scroll-pane { -fx-background: -asphalt; -fx-background-color: -asphalt; }
+.asphalt { -fx-background-color: -asphalt; -fx-padding: 18; }
+.zone-title { -fx-text-fill: -line; -fx-font-weight: bold; }
+.bay { -fx-pref-width: 86; -fx-pref-height: 104; -fx-text-fill: white; -fx-text-alignment: center;
+       -fx-font-size: 13px; -fx-background-radius: 0; -fx-background-insets: 5;
+       -fx-border-color: -line transparent transparent -line; -fx-border-width: 3 0 0 3;
+       -fx-cursor: hand; }
+.small-bay { -fx-pref-width: 76; -fx-pref-height: 84; }
+.bay:hover { -fx-opacity: 0.9; }
+.bay.selected, .bay:focused { -fx-background-color: white, derive(-asphalt, 0%), -state;
+       -fx-background-insets: 5, 8, 10; }
+.available { -state: -free; -fx-background-color: -state; }
+.mine { -state: -own; -fx-background-color: -state; }
+.occupied { -state: -taken; -fx-background-color: -state; }
+.closed { -state: -closed; -fx-background-color: -state; }
+.swatch { -fx-min-width: 14; -fx-min-height: 14; -fx-max-height: 14; }
+
+/* Chart uses the same state colours as the map */
+.default-color0.chart-bar, .default-color0.bar-legend-symbol { -fx-background-color: -free; }
+.default-color1.chart-bar, .default-color1.bar-legend-symbol { -fx-background-color: -taken; }
+.default-color2.chart-bar, .default-color2.bar-legend-symbol { -fx-background-color: -closed; }
